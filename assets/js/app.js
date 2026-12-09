@@ -3,7 +3,7 @@
 
   const { PDFDocument, degrees } = PDFLib;
   const $ = (selector) => document.querySelector(selector);
-  const state = { tool: 'merge', files: [], pages: [], pdfBytes: null, busy: false };
+  const state = { tool: 'merge', files: [], pages: [], pdfBytes: null, resultUrl: null, busy: false };
   const configs = {
     merge: { title: 'Merge PDF files', desc: 'Select two or more PDF files and combine them in the order shown.', accept: '.pdf,application/pdf', multiple: true, label: 'Merge PDFs', min: 2, hint: 'PDF files · Multiple files supported' },
     split: { title: 'Split & extract PDF pages', desc: 'Upload a PDF and enter the pages you want to extract. Example: 1, 3-5, 8.', accept: '.pdf,application/pdf', multiple: false, label: 'Extract pages', min: 1, hint: 'One PDF file' },
@@ -23,7 +23,8 @@
     window.setTimeout(() => URL.revokeObjectURL(url), 30000);
   };
   const resultLink = (blob, name, label = 'Download file') => {
-    const url = URL.createObjectURL(blob);
+    resetResult();
+    const url = URL.createObjectURL(blob); state.resultUrl = url;
     const area = $('#result-area'); area.hidden = false; area.replaceChildren();
     const icon = document.createElement('i'); icon.className = 'fa-solid fa-circle-check me-2';
     const link = document.createElement('a'); link.className = 'result-download'; link.href = url; link.download = name; link.textContent = label;
@@ -31,8 +32,22 @@
     const note = document.createElement('div'); note.className = 'small text-secondary mt-1'; note.textContent = name + ' · ' + formatBytes(blob.size);
     area.append(note);
   };
-  const resetResult = () => { $('#result-area').hidden = true; $('#result-area').replaceChildren(); };
-  const clearFiles = () => { state.files = []; state.pages = []; state.pdfBytes = null; $('#file-list').replaceChildren(); const organizer = $('#page-organizer'); if (organizer) organizer.remove(); resetResult(); };
+  const resetResult = () => {
+    if (state.resultUrl) URL.revokeObjectURL(state.resultUrl);
+    state.resultUrl = null;
+    $('#result-area').hidden = true;
+    $('#result-area').replaceChildren();
+  };
+  const clearOrganizerState = () => {
+    state.pages.forEach((page) => {
+      if (page.preview) { page.preview.width = 0; page.preview.height = 0; }
+    });
+    state.pages = [];
+    state.pdfBytes = null;
+    const organizer = $('#page-organizer');
+    if (organizer) organizer.remove();
+  };
+  const clearFiles = () => { state.files = []; clearOrganizerState(); $('#file-list').replaceChildren(); resetResult(); };
   const renderFiles = () => {
     const list = $('#file-list'); list.replaceChildren();
     state.files.forEach((file, index) => {
@@ -125,17 +140,26 @@
     const bytes = await output.save(); const name = safeName(state.files[0].name) + '-pages.pdf'; download(bytes, name); resultLink(new Blob([bytes], { type: 'application/pdf' }), name, 'Download extracted PDF');
   };
   const loadOrganizer = async (file) => {
-    const bytes = await file.arrayBuffer(); state.pdfBytes = bytes;
-    const pdf = await pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;
-    if (pdf.numPages > 100) throw new Error('For performance, organize PDFs with 100 pages or fewer at a time.');
-    state.pages = [];
-    for (let number = 1; number <= pdf.numPages; number++) {
-      const page = await pdf.getPage(number); const viewport = page.getViewport({ scale: .32 });
-      const canvas = document.createElement('canvas'); canvas.width = Math.ceil(viewport.width); canvas.height = Math.ceil(viewport.height);
-      await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-      state.pages.push({ original: number - 1, rotation: 0, preview: canvas });
+    clearOrganizerState();
+    const previews = [];
+    try {
+      const bytes = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;
+      if (pdf.numPages > 100) throw new Error('For performance, organize PDFs with 100 pages or fewer at a time.');
+      for (let number = 1; number <= pdf.numPages; number++) {
+        const page = await pdf.getPage(number); const viewport = page.getViewport({ scale: .32 });
+        const canvas = document.createElement('canvas'); canvas.width = Math.ceil(viewport.width); canvas.height = Math.ceil(viewport.height);
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+        previews.push({ original: number - 1, rotation: 0, preview: canvas });
+      }
+      state.pdfBytes = bytes;
+      state.pages = previews;
+      renderPages();
+    } catch (error) {
+      previews.forEach((page) => { page.preview.width = 0; page.preview.height = 0; });
+      clearOrganizerState();
+      throw error;
     }
-    renderPages();
   };
   const runOrganize = async () => {
     if (!state.pdfBytes || !state.pages.length) throw new Error('Choose a PDF with at least one page.');
