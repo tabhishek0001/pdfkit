@@ -1,36 +1,30 @@
-# PDFKit — All-in-One PDF Toolkit
+# PDFKit — Doc Sansar PDF Tools
 
-PDFKit is a browser-first workspace for common PDF tasks. The initial MVP does not require an account or application-server upload.
+PDFKit is Doc Sansar's browser-first PDF workspace. Every supported tool has its own crawlable static page and canonical URL, while all tools share the same browser-side processing engine and Doc Sansar design system.
 
-## Included tools
-- **Merge PDF:** combine multiple files and reorder the input sequence.
-- **Split & extract:** create a new PDF from page numbers and ranges (for example, `1, 3-5, 8`).
-- **Organize PDF:** preview, reorder, rotate and remove pages.
-- **Images to PDF:** create a PDF from JPG and PNG images.
-- **PDF to images:** render pages to PNG files.
-- **Compress PDF:** rasterize pages into JPEG-backed PDF pages with adjustable image quality.
+## Independently indexable tools
+- [Merge PDF](merge-pdf/) · [Split PDF](split-pdf/) · [Organize PDF](organize-pdf/)
+- [Image to PDF](image-to-pdf/) · [PDF to Images](pdf-to-images/) · [Compress PDF](compress-pdf/)
+
+## SEO architecture
+- Each tool is a static HTML document at a stable, human-readable URL.
+- Each page has a unique title, meta description, canonical URL, Open Graph and Twitter metadata, descriptive H1, visible instructions, limitations and FAQs.
+- WebApplication and BreadcrumbList JSON-LD describe each tool and its relationship to Doc Sansar.
+- The homepage and tool pages link to other tools with crawlable anchor links.
+- `sitemap.xml` lists the homepage and all tool pages; `robots.txt` references it.
+- `seo/tools.json` is the metadata/content source of truth. `scripts/verify-seo-pages.js` and `tests/seo-contract.test.js` guard consistency.
 
 ## Run locally
-This is a static site. Serve the repository root with any local static HTTP server, or publish it to a static hosting provider. Open `index.html` through the server.
+Serve the repository root with any static HTTP server. Open `index.html`; each tool is available at its own directory URL. The app uses Bootstrap 5.3, Font Awesome, pdf-lib 1.17.1 and PDF.js 3.11.174 from public CDNs.
 
-The UI uses Bootstrap 5.3, Font Awesome, pdf-lib 1.17.1 and PDF.js 3.11.174 from public CDNs. An internet connection is required to load these dependencies.
+## Privacy and limitations
+Supported document operations run in the browser. Document contents are not uploaded to a PDFKit application server and are not stored in localStorage. CDN requests load front-end libraries and stylesheets. Do not use a shared or untrusted device for confidential documents.
 
-## Privacy
-Supported document operations run in the browser. The app does not upload selected documents to a PDFKit backend and does not store document contents in localStorage. CDN requests are made to load the front-end libraries and stylesheets. Do not use a shared or untrusted device for confidential documents.
+- Compression rasterizes pages into JPEG-backed PDF pages. Text becomes non-selectable; links, forms, accessibility structure, vector quality and metadata may be lost. A smaller output is not guaranteed.
+- PDF-to-image downloads each PNG separately; browser settings may ask permission for multiple downloads.
+- Image-to-PDF supports JPG/JPEG and PNG.
+- Organizer and PDF-to-image enforce a 100-page limit; compression enforces a 60-page limit.
+- PDF-to-Word, OCR, Office conversions, digital signatures, password removal, cloud storage and accounts are not included.
 
-## Important limitations
-- Compression is a rasterization process, not lossless structural optimization. Text becomes non-selectable; links, forms, accessibility structure, vector quality and metadata may be lost. The output is not guaranteed to be smaller.
-- PDF-to-image triggers a separate PNG download for each page. Browser download settings may ask for permission to download multiple files.
-- PDF-to-Word, OCR, Office format conversion, digital signatures, password removal, cloud storage and account features are not included.
-- Browser memory and device performance limit the size and number of pages that can be processed. The image conversion and compression tools enforce page-count limits.
-- Password-protected or malformed PDFs may not be supported.
-
-## Project files
-- `index.html` — application shell and metadata
-- `assets/css/app.css` — responsive styling
-- `assets/js/app.js` — browser-side PDF operations
-- `PRODUCT-SPEC.md` — product scope and limitations
-- `tests/TEST-PLAN.md` — manual QA checklist
-
-## Status
-Version 1.0.0 — MVP implementation in QA. Review the manual test plan before public release.
+## Validation
+`node --check assets/js/app.js`, `node tests/runtime-contract.test.js`, `node tests/seo-contract.test.js`, and `node scripts/verify-seo-pages.js`.
