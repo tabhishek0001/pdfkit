@@ -35,4 +35,8 @@ for (const tool of tools) {
   assert.ok(homepage.includes('href="' + tool.slug + '/"'), tool.slug + ' must be linked from the homepage.');
 }
 
+
+const appJs = fs.readFileSync(path.join(root, 'assets/js/app.js'), 'utf8');
+assert.ok(appJs.includes("document.querySelectorAll('.tool-card[data-tool]')"), 'Only interactive tool selectors should be handled as in-page controls.');
+
 console.log('PDFKit SEO page contracts passed.');
