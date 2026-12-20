@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /pdfkit/
+Sitemap: https://www.docsansar.com/pdfkit/sitemap.xml

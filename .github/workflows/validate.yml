@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   javascript:
-    name: JavaScript syntax
+    name: JavaScript and SEO contracts
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -27,3 +27,7 @@ jobs:
         run: node --check assets/js/app.js
       - name: Run runtime contract checks
         run: node tests/runtime-contract.test.js
+      - name: Run SEO page contract checks
+        run: node tests/seo-contract.test.js
+      - name: Verify static SEO page metadata
+        run: node scripts/verify-seo-pages.js

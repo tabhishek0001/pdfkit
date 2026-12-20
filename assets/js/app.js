@@ -218,7 +218,7 @@
     finally { state.busy = false; $('#run-tool').disabled = false; }
   };
 
-  document.querySelectorAll('.tool-card').forEach((card) => card.addEventListener('click', () => { updateTool(card.dataset.tool); $('#workspace').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  document.querySelectorAll('.tool-card[data-tool]').forEach((card) => card.addEventListener('click', () => { updateTool(card.dataset.tool); $('#workspace').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
   $('#drop-zone').addEventListener('click', () => $('#file-input').click());
   $('#drop-zone').addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); $('#file-input').click(); } });
   $('#file-input').addEventListener('change', async (event) => {
@@ -244,7 +244,8 @@
     else setStatus(state.files.length + ' file(s) selected.');
   });
   $('#run-tool').addEventListener('click', runTool);
-  $('#year').textContent = new Date().getFullYear();
+  const yearElement = $('#year');
+  if (yearElement) yearElement.textContent = new Date().getFullYear();
   if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-  updateTool('merge');
+  updateTool(document.body.dataset.initialTool || 'merge');
 })();

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.docsansar.com/pdfkit/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.docsansar.com/pdfkit/merge-pdf/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.docsansar.com/pdfkit/split-pdf/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.docsansar.com/pdfkit/organize-pdf/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.docsansar.com/pdfkit/image-to-pdf/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.docsansar.com/pdfkit/pdf-to-images/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.docsansar.com/pdfkit/compress-pdf/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+</urlset>

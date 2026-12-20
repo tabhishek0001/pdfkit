@@ -1,0 +1,2 @@
+'use strict';
+const fs=require('node:fs');const path=require('node:path');const root=path.resolve(__dirname,'..');const tools=require('../seo/tools.json');for(const t of tools){const html=fs.readFileSync(path.join(root,t.slug,'index.html'),'utf8');if(!html.includes('<title>'+t.title+'</title>')||!html.includes('name="description" content="'+t.description+'"'))throw new Error('Static SEO page is stale: '+t.slug);}console.log('Verified '+tools.length+' static SEO tool pages against seo/tools.json.');
