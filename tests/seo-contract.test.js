@@ -23,6 +23,8 @@ for (const tool of tools) {
   assert.ok(html.includes('application/ld+json'), tool.slug + ' structured data missing.');
   assert.ok(html.includes('property="og:title"'), tool.slug + ' Open Graph title missing.');
   assert.ok(html.indexOf('id="workspace"') < html.indexOf('class="tool-details"'), tool.slug + ' workspace must appear before descriptive SEO content.');
+  assert.ok(html.indexOf('id="drop-zone"') < html.indexOf('id="tool-description"'), tool.slug + ' file input must appear before explanatory copy.');
+  assert.ok(html.indexOf('id="drop-zone"') < html.indexOf('id="tool-options"'), tool.slug + ' file selection must precede optional settings.');
   assert.ok(html.includes('class="tool-intro container"'), tool.slug + ' compact mobile-first heading missing.');
 }
 
