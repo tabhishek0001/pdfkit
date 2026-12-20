@@ -1,2 +1,38 @@
 'use strict';
-const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');const tools=require('../seo/tools.json');const root=path.resolve(__dirname,'..');assert.equal(tools.length,6);const slugs=new Set();for(const t of tools){assert.ok(t.slug&&!slugs.has(t.slug),'Tool slugs must be unique');slugs.add(t.slug);assert.ok(t.title.length>=30&&t.description.length>=80,t.slug+' metadata too short');const html=fs.readFileSync(path.join(root,t.slug,'index.html'),'utf8');assert.ok(html.includes('<title>'+t.title+'</title'),t.slug+' title');assert.ok(html.includes('name="description" content="'+t.description+'"'),t.slug+' description');assert.ok(html.includes('rel="canonical" href="https://www.docsansar.com/pdfkit/'+t.slug+'/"'),t.slug+' canonical');assert.ok(html.includes('<h1'),t.slug+' H1');assert.ok(html.includes('id="workspace"'),t.slug+' workspace');assert.ok(html.includes('application/ld+json'),t.slug+' JSON-LD');}const map=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');assert.equal((map.match(/<url>/g)||[]).length,(map.match(/<\\/url>/g)||[]).length,'Sitemap URL elements must be well formed');for(const t of tools)assert.ok(map.includes('https://www.docsansar.com/pdfkit/'+t.slug+'/'),t.slug+' sitemap');const home=fs.readFileSync(path.join(root,'index.html'),'utf8');for(const t of tools)assert.ok(home.includes('href="'+t.slug+'/"'),t.slug+' homepage link');console.log('PDFKit SEO page contracts passed.');
+
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const tools = require('../seo/tools.json');
+const root = path.resolve(__dirname, '..');
+
+assert.equal(tools.length, 6, 'All supported tools must be represented.');
+const slugs = new Set();
+
+for (const tool of tools) {
+  assert.ok(tool.slug && !slugs.has(tool.slug), 'Tool slugs must be unique.');
+  slugs.add(tool.slug);
+  assert.ok(tool.title.length >= 30 && tool.description.length >= 80, tool.slug + ' metadata is too short.');
+
+  const html = fs.readFileSync(path.join(root, tool.slug, 'index.html'), 'utf8');
+  assert.ok(html.includes('<title>' + tool.title + '</title>'), tool.slug + ' title missing.');
+  assert.ok(html.includes('name="description" content="' + tool.description + '"'), tool.slug + ' description missing.');
+  assert.ok(html.includes('rel="canonical" href="https://www.docsansar.com/pdfkit/' + tool.slug + '/"'), tool.slug + ' canonical missing.');
+  assert.ok(html.includes('<h1'), tool.slug + ' H1 missing.');
+  assert.ok(html.includes('id="workspace"'), tool.slug + ' processing workspace missing.');
+  assert.ok(html.includes('application/ld+json'), tool.slug + ' structured data missing.');
+  assert.ok(html.includes('property="og:title"'), tool.slug + ' Open Graph title missing.');
+}
+
+const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+assert.equal(sitemap.split('<url>').length - 1, sitemap.split('</url>').length - 1, 'Sitemap URL elements must be well formed.');
+for (const tool of tools) {
+  assert.ok(sitemap.includes('https://www.docsansar.com/pdfkit/' + tool.slug + '/'), tool.slug + ' missing from sitemap.');
+}
+
+const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+for (const tool of tools) {
+  assert.ok(homepage.includes('href="' + tool.slug + '/"'), tool.slug + ' must be linked from the homepage.');
+}
+
+console.log('PDFKit SEO page contracts passed.');
