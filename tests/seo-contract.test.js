@@ -22,6 +22,8 @@ for (const tool of tools) {
   assert.ok(html.includes('id="workspace"'), tool.slug + ' processing workspace missing.');
   assert.ok(html.includes('application/ld+json'), tool.slug + ' structured data missing.');
   assert.ok(html.includes('property="og:title"'), tool.slug + ' Open Graph title missing.');
+  assert.ok(html.indexOf('id="workspace"') < html.indexOf('class="tool-details"'), tool.slug + ' workspace must appear before descriptive SEO content.');
+  assert.ok(html.includes('class="tool-intro container"'), tool.slug + ' compact mobile-first heading missing.');
 }
 
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
@@ -39,4 +41,9 @@ for (const tool of tools) {
 const appJs = fs.readFileSync(path.join(root, 'assets/js/app.js'), 'utf8');
 assert.ok(appJs.includes("document.querySelectorAll('.tool-card[data-tool]')"), 'Only interactive tool selectors should be handled as in-page controls.');
 
-console.log('PDFKit SEO page contracts passed.');
+const css = fs.readFileSync(path.join(root, 'assets/css/app.css'), 'utf8');
+assert.ok(css.includes('/* Mobile-first Doc Sansar product experience */'), 'Shared mobile-first design system missing.');
+assert.ok(css.includes('@media(min-width:600px)') && css.includes('@media(min-width:900px)'), 'Responsive enhancements must be progressive from a mobile base.');
+assert.ok(css.includes('prefers-reduced-motion:reduce'), 'Reduced-motion preference must be respected.');
+assert.ok(css.includes('#run-tool{width:100%'), 'Primary action must be full-width on small screens.');
+console.log('PDFKit SEO and mobile-first design contracts passed.');
