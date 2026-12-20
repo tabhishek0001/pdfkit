@@ -244,7 +244,8 @@
     else setStatus(state.files.length + ' file(s) selected.');
   });
   $('#run-tool').addEventListener('click', runTool);
-  $('#year').textContent = new Date().getFullYear();
+  const yearElement = $('#year');
+  if (yearElement) yearElement.textContent = new Date().getFullYear();
   if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   updateTool(document.body.dataset.initialTool || 'merge');
 })();
