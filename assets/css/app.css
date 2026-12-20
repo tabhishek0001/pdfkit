@@ -4,3 +4,6 @@
 
 /* Doc Sansar brand integration and SEO content layout */
 :root{--primary:#047857;--ink:#14251f;--muted:#64756e;--line:#e1ebe5;--soft:#f4faf6}.brand-mark{background:#e4f5eb;color:#047857}.navbar-brand{color:#173c2d}.brand-sub{font-size:.72rem;font-weight:650;letter-spacing:0;color:#047857;margin-left:.35rem;padding-left:.55rem;border-left:1px solid #cfe4d7}.hero-section{background:radial-gradient(ellipse at 50% 0%,#e8f7ee 0,rgba(244,250,246,.6) 55%,#fff 100%)}.eyebrow,.hero-copy h1 span,.tool-link{color:#047857}.tool-card:hover,.tool-card.active{border-color:#91c9a8;box-shadow:0 8px 28px rgba(4,120,87,.09)}.tool-card.active{background:#f7fcf8}.content-panel{padding:1.35rem;border:1px solid var(--line);border-radius:16px;background:#fff}.content-panel ol{padding-left:1.25rem}.faq-item{padding:1rem 0;border-top:1px solid var(--line)}.faq-item:first-child{border-top:0;padding-top:0}.related-panel{position:sticky;top:1rem}.breadcrumb a{color:#047857}.btn-primary{background:#047857;border-color:#047857}.btn-primary:hover{background:#036647;border-color:#036647}.btn-outline-success{--bs-btn-color:#047857;--bs-btn-border-color:#8fc7a4;--bs-btn-hover-bg:#047857;--bs-btn-hover-border-color:#047857}
+
+/* Tool cards are crawlable anchors, styled as the existing product cards. */
+.tool-card{text-decoration:none;color:inherit;display:block}
