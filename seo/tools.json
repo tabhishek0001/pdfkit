@@ -1,0 +1,206 @@
+[
+  {
+    "key": "merge",
+    "slug": "merge-pdf",
+    "name": "Merge PDF",
+    "title": "Merge PDF Online Free – Combine PDF Files | Doc Sansar",
+    "description": "Merge multiple PDF files into one document online for free. Arrange files in the right order and combine them privately in your browser with Doc Sansar.",
+    "h1": "Merge PDF files online",
+    "intro": "Combine two or more PDF documents into one file without installing software. Add your PDFs, arrange their order, and create a single document directly in your browser. Your selected files stay on your device during processing.",
+    "how": [
+      "Select two or more PDF files from your device.",
+      "Arrange the files in the order you want them to appear using the move controls.",
+      "Select Merge PDFs and download the combined document."
+    ],
+    "benefits": [
+      "Combine multiple PDF documents into one file",
+      "Control the order before merging",
+      "No account or application-server upload required"
+    ],
+    "limitations": "The browser must load PDF libraries from public CDNs. Very large files may be limited by device memory. Password-protected or malformed PDFs may not be supported.",
+    "faqs": [
+      [
+        "Can I merge more than two PDF files?",
+        "Yes. Select two or more PDF files and change their order before merging."
+      ],
+      [
+        "Are my PDF files uploaded?",
+        "No. The merge operation runs locally in your browser. Document contents are not sent to a PDFKit application server."
+      ],
+      [
+        "Does merging change my original PDFs?",
+        "No. The tool creates a new combined PDF and leaves the original files unchanged."
+      ]
+    ]
+  },
+  {
+    "key": "split",
+    "slug": "split-pdf",
+    "name": "Split PDF",
+    "title": "Split PDF Online – Extract PDF Pages Free | Doc Sansar",
+    "description": "Split a PDF by extracting the pages you need. Enter page numbers or ranges, create a new PDF and process files privately in your browser with Doc Sansar.",
+    "h1": "Split PDF and extract pages online",
+    "intro": "Create a smaller PDF containing only the pages you need. Enter individual page numbers, ranges, or a combination such as 1, 3-5, 8. The selected pages are combined in page order into a new PDF.",
+    "how": [
+      "Choose the PDF document you want to extract pages from.",
+      "Enter page numbers and ranges separated by commas, for example 1, 3-5, 8.",
+      "Select Extract pages and download the new PDF."
+    ],
+    "benefits": [
+      "Extract individual pages or page ranges",
+      "Combine selected pages into one new PDF",
+      "Keep the source document unchanged"
+    ],
+    "limitations": "This tool extracts selected pages into one output PDF; it does not currently create a separate file for every page or range. Page numbers must exist in the source document.",
+    "faqs": [
+      [
+        "How do I select multiple page ranges?",
+        "Separate page numbers and ranges with commas. For example, 1, 3-5, 8."
+      ],
+      [
+        "Does split PDF create separate files for each page?",
+        "The current tool exports selected pages together as one new PDF. Separate output files for each range are not currently supported."
+      ],
+      [
+        "Are my files uploaded?",
+        "No. PDF page extraction is performed in your browser; document contents are not uploaded to a PDFKit application server."
+      ]
+    ]
+  },
+  {
+    "key": "organize",
+    "slug": "organize-pdf",
+    "name": "Organize PDF",
+    "title": "Organize PDF Pages Online – Reorder, Rotate & Delete | Doc Sansar",
+    "description": "Organize PDF pages online. Preview, reorder, rotate or remove pages and save a new PDF in your browser with Doc Sansar. No account required.",
+    "h1": "Organize PDF pages online",
+    "intro": "Put your PDF pages in the right order and remove pages you do not need. Preview page thumbnails, move pages earlier or later, rotate individual pages, and export a revised PDF without changing your original.",
+    "how": [
+      "Choose a PDF file to load its page previews.",
+      "Use the page controls to move, rotate or remove pages.",
+      "Select Save organized PDF to create and download your updated document."
+    ],
+    "benefits": [
+      "Preview pages before making changes",
+      "Reorder pages visually",
+      "Rotate individual pages or remove unwanted pages"
+    ],
+    "limitations": "For browser performance, the current organizer supports PDFs with up to 100 pages. The output contains the pages you keep; removing every page is not supported.",
+    "faqs": [
+      [
+        "Can I rearrange PDF pages?",
+        "Yes. Use the move earlier and move later controls below each page preview."
+      ],
+      [
+        "Can I rotate only one page?",
+        "Yes. Each page has its own rotate control. Rotation is applied when you save the PDF."
+      ],
+      [
+        "Can I delete pages from the original PDF?",
+        "No. The tool creates a new PDF. Your original file remains unchanged."
+      ]
+    ]
+  },
+  {
+    "key": "images",
+    "slug": "image-to-pdf",
+    "name": "Image to PDF",
+    "title": "Image to PDF Converter – JPG & PNG to PDF Free | Doc Sansar",
+    "description": "Convert JPG and PNG images to a PDF online for free. Combine multiple images, arrange their order and create a PDF privately in your browser with Doc Sansar.",
+    "h1": "Convert images to PDF online",
+    "intro": "Turn your JPG and PNG pictures into a single PDF document. Add one image or several, arrange the image order, and create a PDF with one image per page. Processing takes place in your browser.",
+    "how": [
+      "Select JPG or PNG images from your device. Multiple images are supported.",
+      "Arrange the image files in the order you want the pages to appear.",
+      "Select Create PDF and download your new document."
+    ],
+    "benefits": [
+      "Convert JPG and PNG images into PDF pages",
+      "Combine multiple images into one document",
+      "Arrange image order before conversion"
+    ],
+    "limitations": "The converter currently supports JPEG/JPG and PNG images. Each image becomes one PDF page using its image dimensions; other image formats are not supported.",
+    "faqs": [
+      [
+        "Which image formats can I convert?",
+        "The current converter supports JPG, JPEG and PNG image files."
+      ],
+      [
+        "Can I convert multiple images into one PDF?",
+        "Yes. Select multiple images, arrange their order, and create one PDF with an image on each page."
+      ],
+      [
+        "Are my images uploaded?",
+        "No. Conversion runs in your browser. Selected image contents are not sent to a PDFKit application server."
+      ]
+    ]
+  },
+  {
+    "key": "convert",
+    "slug": "pdf-to-images",
+    "name": "PDF to Images",
+    "title": "PDF to PNG Converter – Convert PDF Pages to Images | Doc Sansar",
+    "description": "Convert PDF pages to PNG images online. Render each page and download the images individually using Doc Sansar's free browser-based PDF to image tool.",
+    "h1": "Convert PDF to PNG images online",
+    "intro": "Turn the pages of a PDF into individual PNG images. Select a document and render its pages as image files that you can save, share or use in other projects. No desktop conversion software is required.",
+    "how": [
+      "Choose a PDF document from your device.",
+      "Select Convert to PNG and wait while the pages are rendered.",
+      "Find the generated PNG files in your browser downloads."
+    ],
+    "benefits": [
+      "Render PDF pages as PNG images",
+      "Download each page as a separate image",
+      "Convert locally in your browser"
+    ],
+    "limitations": "Each page is downloaded as an individual PNG file rather than a ZIP archive. Browsers may ask permission for multiple downloads. The current tool supports PDFs with up to 100 pages.",
+    "faqs": [
+      [
+        "Does the converter create one image per PDF page?",
+        "Yes. Each page is rendered as a separate PNG image and downloaded individually."
+      ],
+      [
+        "Can I download all pages as a ZIP file?",
+        "ZIP packaging is not currently included. The browser downloads each PNG separately."
+      ],
+      [
+        "How many pages can I convert?",
+        "The current page-count limit is 100 pages per PDF."
+      ]
+    ]
+  },
+  {
+    "key": "compress",
+    "slug": "compress-pdf",
+    "name": "Compress PDF",
+    "title": "Compress PDF Online – Reduce PDF File Size | Doc Sansar",
+    "description": "Compress a PDF online using adjustable image quality. Create an image-based PDF in your browser with Doc Sansar. Review the quality trade-offs before downloading.",
+    "h1": "Compress PDF files online",
+    "intro": "Create an image-based version of a PDF with adjustable JPEG quality. Choose a quality level, process the pages in your browser, and compare the output size with your original document before deciding which file to keep.",
+    "how": [
+      "Choose a PDF document from your device.",
+      "Adjust image quality. Lower quality may reduce image data but can make text and graphics less clear.",
+      "Select Compress PDF, then compare the generated file size with your original."
+    ],
+    "benefits": [
+      "Adjust image quality before processing",
+      "Create a new PDF without changing the source",
+      "Process supported documents locally in your browser"
+    ],
+    "limitations": "Important: this tool rasterizes PDF pages into images. Text may no longer be selectable or searchable, and links, forms, accessibility structure, vector quality and metadata may be lost. A smaller file size is not guaranteed. Use the original when searchable text or document structure matters.",
+    "faqs": [
+      [
+        "Will compression always make my PDF smaller?",
+        "No. Output size depends on the source document and chosen quality. A smaller file is not guaranteed."
+      ],
+      [
+        "Will text remain selectable after compression?",
+        "No. Pages are rasterized into images, so text is no longer selectable or searchable."
+      ],
+      [
+        "Is this lossless PDF compression?",
+        "No. This is image-based rasterization, not lossless structural optimization. It can remove links, forms, metadata and vector detail."
+      ]
+    ]
+  }
+]
