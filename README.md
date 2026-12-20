@@ -11,7 +11,7 @@ PDFKit is Doc Sansar's browser-first PDF workspace. Every supported tool has its
 - Each page has a unique title, meta description, canonical URL, Open Graph and Twitter metadata, descriptive H1, visible instructions, limitations and FAQs.
 - WebApplication and BreadcrumbList JSON-LD describe each tool and its relationship to Doc Sansar.
 - The homepage and tool pages link to other tools with crawlable anchor links.
-- `sitemap.xml` lists the homepage and all tool pages; `robots.txt` references it.
+- `sitemap.xml` lists the homepage and all tool pages; `robots.txt` references it. Because the app is deployed under `/pdfkit/`, the main Doc Sansar domain's root `/robots.txt` must also reference `https://www.docsansar.com/pdfkit/sitemap.xml`.
 - `seo/tools.json` is the metadata/content source of truth. `scripts/verify-seo-pages.js` and `tests/seo-contract.test.js` guard consistency.
 
 ## Run locally
