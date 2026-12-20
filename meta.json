@@ -1,0 +1,59 @@
+{
+  "name": "PDFKit — Doc Sansar PDF Tools",
+  "slug": "pdfkit",
+  "category": "Productivity / PDF & Document Tools",
+  "description": "Free browser-based PDF tools from Doc Sansar: merge, split, organize, convert images to PDF, convert PDF pages to PNG and compress PDFs.",
+  "publisher": "Doc Sansar",
+  "repository": "tabhishek0001/pdfkit",
+  "website": "https://www.docsansar.com/pdfkit/",
+  "discovery": {
+    "sort_order": 10,
+    "featured": true,
+    "featured_priority": 1,
+    "homepage_section": "tools"
+  },
+  "tools": [
+    {
+      "name": "Merge PDF",
+      "slug": "merge-pdf",
+      "url": "https://www.docsansar.com/pdfkit/merge-pdf/",
+      "title": "Merge PDF Online Free – Combine PDF Files | Doc Sansar",
+      "description": "Merge multiple PDF files into one document online for free. Arrange files in the right order and combine them privately in your browser with Doc Sansar."
+    },
+    {
+      "name": "Split PDF",
+      "slug": "split-pdf",
+      "url": "https://www.docsansar.com/pdfkit/split-pdf/",
+      "title": "Split PDF Online – Extract PDF Pages Free | Doc Sansar",
+      "description": "Split a PDF by extracting the pages you need. Enter page numbers or ranges, create a new PDF and process files privately in your browser with Doc Sansar."
+    },
+    {
+      "name": "Organize PDF",
+      "slug": "organize-pdf",
+      "url": "https://www.docsansar.com/pdfkit/organize-pdf/",
+      "title": "Organize PDF Pages Online – Reorder, Rotate & Delete | Doc Sansar",
+      "description": "Organize PDF pages online. Preview, reorder, rotate or remove pages and save a new PDF in your browser with Doc Sansar. No account required."
+    },
+    {
+      "name": "Image to PDF",
+      "slug": "image-to-pdf",
+      "url": "https://www.docsansar.com/pdfkit/image-to-pdf/",
+      "title": "Image to PDF Converter – JPG & PNG to PDF Free | Doc Sansar",
+      "description": "Convert JPG and PNG images to a PDF online for free. Combine multiple images, arrange their order and create a PDF privately in your browser with Doc Sansar."
+    },
+    {
+      "name": "PDF to Images",
+      "slug": "pdf-to-images",
+      "url": "https://www.docsansar.com/pdfkit/pdf-to-images/",
+      "title": "PDF to PNG Converter – Convert PDF Pages to Images | Doc Sansar",
+      "description": "Convert PDF pages to PNG images online. Render each page and download the images individually using Doc Sansar's free browser-based PDF to image tool."
+    },
+    {
+      "name": "Compress PDF",
+      "slug": "compress-pdf",
+      "url": "https://www.docsansar.com/pdfkit/compress-pdf/",
+      "title": "Compress PDF Online – Reduce PDF File Size | Doc Sansar",
+      "description": "Compress a PDF online using adjustable image quality. Create an image-based PDF in your browser with Doc Sansar. Review the quality trade-offs before downloading."
+    }
+  ]
+}
