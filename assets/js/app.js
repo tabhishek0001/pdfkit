@@ -218,7 +218,7 @@
     finally { state.busy = false; $('#run-tool').disabled = false; }
   };
 
-  document.querySelectorAll('.tool-card').forEach((card) => card.addEventListener('click', () => { updateTool(card.dataset.tool); $('#workspace').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  document.querySelectorAll('.tool-card[data-tool]').forEach((card) => card.addEventListener('click', () => { updateTool(card.dataset.tool); $('#workspace').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
   $('#drop-zone').addEventListener('click', () => $('#file-input').click());
   $('#drop-zone').addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); $('#file-input').click(); } });
   $('#file-input').addEventListener('change', async (event) => {
