@@ -6,6 +6,11 @@ PDFKit is Doc Sansar's browser-first PDF workspace. Every supported tool has its
 - [Merge PDF](merge-pdf/) · [Split PDF](split-pdf/) · [Organize PDF](organize-pdf/)
 - [Image to PDF](image-to-pdf/) · [PDF to Images](pdf-to-images/) · [Compress PDF](compress-pdf/)
 
+## Product and responsive design
+- Every tool page puts its working interface immediately after a compact heading; explanatory copy, instructions, FAQs and related tools follow the workspace.
+- The shared design system is mobile-first: single-column tool discovery on small screens, progressive two/three-column layouts at larger widths, large touch targets, visible focus, and reduced-motion support.
+- Preserve Doc Sansar branding, navigation, privacy disclosures and shared interaction patterns across every tool. New tools must follow TOOL_PAGE_STANDARD.md rather than inventing isolated layouts.
+
 ## SEO architecture
 - Each tool is a static HTML document at a stable, human-readable URL.
 - Each page has a unique title, meta description, canonical URL, Open Graph and Twitter metadata, descriptive H1, visible instructions, limitations and FAQs.
