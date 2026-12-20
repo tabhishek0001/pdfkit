@@ -22,6 +22,7 @@ for (const tool of tools) {
   assert.ok(html.includes('id="workspace"'), tool.slug + ' processing workspace missing.');
   assert.ok(html.includes('application/ld+json'), tool.slug + ' structured data missing.');
   assert.ok(html.includes('property="og:title"'), tool.slug + ' Open Graph title missing.');
+  assert.ok(!html.includes('href="../' + tool.slug + '/"'), tool.slug + ' should not link to itself as a related tool.');
   assert.ok(html.indexOf('id="workspace"') < html.indexOf('class="container tool-details"'), tool.slug + ' workspace must appear before descriptive SEO content.');
   assert.ok(html.indexOf('id="drop-zone"') < html.indexOf('id="tool-description"'), tool.slug + ' file input must appear before explanatory copy.');
   assert.ok(html.indexOf('id="drop-zone"') < html.indexOf('id="tool-options"'), tool.slug + ' file selection must precede optional settings.');
